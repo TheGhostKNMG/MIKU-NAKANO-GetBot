@@ -1,6 +1,6 @@
 {
-  "name": "Rory-Mercury",
-  "version": "4.3.2",
+  "name": "miku-nakano",
+  "version": "0.0.1",
   "type": "module",
   "main": "index.js",
   "scripts": {
@@ -15,9 +15,9 @@
     "npm": ">=9.0"
   },
   "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Chuy-RoDev/Rory-Mercury-Bot.git"
-  },
+  "type": "git",
+  "url": "git+https://github.com/TheGhostKNMG/MIKU-NAKANO-GetBot.git"
+}
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@vitalets/google-translate-api": "^9.2.1",
