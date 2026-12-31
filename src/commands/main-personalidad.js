@@ -6,16 +6,20 @@ let handler = async (m, { args, usedPrefix }) => {
 
     if (!pedido) {
         const actual = getModo()
-        return m.reply(`ꕤ Personalidad actual: *${actual === 'rory' ? '🗡️ Rory Mercury' : '🤖 Bot genérico'}*\n\n> Cambiar a Rory: *${usedPrefix}personalidad rory*\n> Cambiar a genérico: *${usedPrefix}personalidad generico*`)
-    }
+        return m.reply(`🎭 *Personalidad actual:* ${actual === 'miku' ? '🌸 Miku Nakano' : actual === 'rory' ? '⚔️ Rory Mercury' : '🤖 Bot genérico'}\n\nCambiar a Miku: *${usedPrefix}personalidad miku*\nCambiar a Rory: *${usedPrefix}personalidad rory*\nVolver a genérico: *${usedPrefix}personalidad generico*`)    }
 
-    if (!['rory', 'generico'].includes(pedido)) {
-        return m.reply(`ꕤ Modo no reconocido: *${pedido}*\n\n> Opciones: *rory* o *generico*`)
+        if (!['miku', 'rory', 'generico'].includes(pedido)) {
+        return m.reply(`🌸 Modo no reconocido: *${pedido}*\n\nOpciones: *miku*, *rory* o *generico*`)
     }
 
     const antes = getModo()
     setModo(pedido)
     aplicar()
+        if (pedido === 'miku') {
+        return m.reply(antes === 'miku'
+            ? '🌸 Y-ya estaba aquí... ¿me estabas buscando?'
+            : '🌸 ¡H-hola! Soy *Miku Nakano*... Mis textos ahora suenan como yo, y sin reiniciar, ¿e-está bien así?')
+    }
 
     if (pedido === 'rory') {
         return m.reply(antes === 'rory'
@@ -23,13 +27,13 @@ let handler = async (m, { args, usedPrefix }) => {
             : 'ꕤ Fufufu~ la apóstol Rory Mercury ha despertado. Mis textos ahora tienen el filo de mi halberd... y sin reiniciar, que hasta los dioses se sorprenden.~')
     }
     return m.reply(antes === 'generico'
-        ? `ꕤ El modo genérico ya estaba activo.\n> Volver a Rory: *${usedPrefix}personalidad rory*`
+        ? `ꕤ El modo genérico ya estaba activo.\n> Volver a Miku: *${usedPrefix}personalidad miku*`
         : 'ꕤ Personalidad genérica activada. Los textos vuelven a ser los de siempre (también en vivo).')
 }
 
-handler.help = ['personalidad <rory|generico>']
+handler.help = ['personalidad <miku|rory|generico>']
 handler.tags = ['owner']
-handler.command = ['personalidad', 'estilobot', 'vocerory']
+handler.command = ['personalidad', 'estilobot', 'vocemiku', 'vocerory']
 handler.rowner = true
 
 export default handler
