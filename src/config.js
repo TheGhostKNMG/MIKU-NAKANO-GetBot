@@ -8,7 +8,7 @@ import { aplicar as aplicarPersonalidad } from "../lib/personalidad.js"
 // ─────────────────────────────
 //  SISTEMA DE FECHA Y HORA
 // ─────────────────────────────
-global.timezone = 'America/Bogota'
+global.timezone = 'America/Mexico_City'
 global.d = new Date(new Date().toLocaleString("en-US", {timeZone: global.timezone}))
 global.locale = 'es'
 global.dia = d.toLocaleDateString(locale, { weekday: 'long' })
@@ -52,10 +52,7 @@ global.botNumber = ""
 // separados por coma). Abajo quedan solo como fallback de fábrica.
 // 85882736517135 tenía 14 dígitos (nunca matcheaba un JID) → eliminado.
 const ownersDeFabrica = [
-  "584142921488",       // ← EL DUEÑO REAL: SIEMPRE PRIMERO (owner[0] recibe las notificaciones del sistema)
-  "573237649689",
-  "819095203873",
-  "525656953441",
+  "5215536414862",       // ← EL DUEÑO REAL: SIEMPRE PRIMERO (owner[0] recibe las notificaciones del sistema)
 ]
 const ownersEnv = (cargarEnv('OWNER_NUMBERS') || '').split(',').map(s => s.trim()).filter(s => /^\d{8,15}$/.test(s))
 global.owner = ownersEnv.length ? ownersEnv : ownersDeFabrica
@@ -105,13 +102,13 @@ global.participanteMatchea = (u, jid) =>
     global.mismoJidDominio(u?.pn, jid) ||
     global.mismoJidDominio(u?.lid, jid) ||
     global.mismoJidDominio(u?.id, jid)
-global.suittag = [cargarEnv('OWNER_SUITTAG') || "584142921488"]
+global.suittag = [cargarEnv('OWNER_SUITTAG') || "5215536414862"]
 global.prems = []
-global.prefix = ["/", ":", "🖤"]
+global.prefix = ["#"]
 global.libreria = "Multi Device"
 global.vs = "1.5"
 global.languaje = 'Español'
-global.nameqr = "Rory "
+global.nameqr = "Miku Nakano"
 global.apikey = 'Arlette-Xz'
 global.jadi = "Sessions/SubBot"
 global.RoryMercurybot = true
@@ -127,15 +124,15 @@ global.COBALT_API_URL = "" // ej. "http://127.0.0.1:9000/" si lo self-hosteas
 // ─────────────────────────────
 //  CONFIG INFORMACIÓN DEL BOT
 // ─────────────────────────────
-global.botname = "Rory Mercury"
-global.textbot = "made by Arlette Xz"
-global.dev = "© powered by Arlette Xz"
-global.author = "© made by Arlette Xz"
-global.etiqueta = "Arlette-Xz, Modeado por Pérez/Chuy"
-global.currency = "Soul-Coins 🖤"
+global.botname = "Miku Nakano"
+global.textbot = "made by TheGhostKNMG"
+global.dev = "© powered by TheGhostKNMG"
+global.author = "© made by TheGhostKNMG"
+global.etiqueta = "Arlette-Xz, Modeado por TheGhostKNMG"
+global.currency = "Bounty / Honor"
 
 // Link del repositorio de este bot (el de la base original vive en creditos.js)
-global.linkrepo = "https://github.com/Chuy-RoDev/GateRory-Mercury-Bot"
+global.linkrepo = "https://github.com/TheGhostKNMG/MIKU-NAKANO-GetBot"
 
 // ─────────────────────────────
 //  IMÁGENES DEL BOT
@@ -147,8 +144,8 @@ global.logo = fs.readFileSync('./src/RoryMercury.jpg')
 
 // FIX: packsticker/packsticker2 se usaban en tools-sticker y downloads-pinterest pero
 // nunca estaban definidos → stickers sin marca de agua. Definidos con la identidad del bot.
-global.packsticker = global.botname || "Rory Mercury"
-global.packsticker2 = global.etiqueta || "© made by Arlette Xz"
+global.packsticker = global.botname || "Miku Nakano"
+global.packsticker2 = global.etiqueta || "© made by TheGhostKNMG"
 
 // ─────────────────────────────
 //  CONFIG WELCOME
@@ -163,11 +160,11 @@ global.welcomeConfig = {
 // ─────────────────────────────
 //  REDES SOCIALES
 // ─────────────────────────────
-global.canalNombre = "✰ 𝗠𝗶𝗱𝗻𝗶𝗴𝗵𝘁 𝗦𝗼𝗰𝗶𝗲𝘁𝘆 - 𝗢𝗳𝗶𝗰𝗶𝗮𝗹 𝗖𝗵𝗮𝗻𝗻𝗲𝗹"
-global.group = "https://chat.whatsapp.com/IvoOUwblfUhLPGTO4uN1z2"
-global.channel = ""
-global.github = "https://github.com/Chuy-RoDev/GateRory-Mercury-Bot"
-global.gmail = "arlette.x7z@gmail.com"
+global.canalNombre = "✰ 𝗗𝗶𝘀𝘁𝗿𝗶𝘁𝗼 𝗔𝗣 - 𝗢𝗳𝗶𝗰𝗶𝗮𝗹 𝗖𝗵𝗮𝗻𝗻𝗲𝗹"
+global.channel = "https://whatsapp.com/channel/0029VbDkFl8IiRp259vz4M3e"
+global.group = "https://chat.whatsapp.com/Flg5h7ITv7V8FqtrUzYw9s"
+global.github = "https://github.com/TheGhostKNMG/MIKU-NAKANO-GetBot"
+global.gmail = "the.ghostknight.mg@gmail.com"
 global.ch = {
     ch1: "120363403176894973@newsletter"
 }
@@ -190,8 +187,8 @@ global.modes = {
     self: false,
     autoread: false,
     jadibotmd: true,
-    welcome: false,
-    detect: false,
+    welcome: true,
+    detect: true,
     antilink: false,
     nsfw: false,
     economy: true,
